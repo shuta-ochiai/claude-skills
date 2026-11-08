@@ -1,0 +1,120 @@
+{
+ "id": "q-a",
+ "tag": "表A",
+ "title": "商用で使える手法では PAR が最良で、上位の DiT360・SMGD との差は小さい",
+ "meta": "Matterport3D 検証集合(PanFusion の分割)・9手法・計測: DiT360 の著者⟦dit360⟧",
+ "emphasis_label": "推奨候補(PAR)",
+ "panels": [
+  {
+   "title": "FID",
+   "metric": "FID",
+   "lower_is_better": true,
+   "digits": 1,
+   "rows": [
+    {
+     "label": "PanFusion",
+     "value": 124.87,
+     "verdict": "unk"
+    },
+    {
+     "label": "MVDiffusion",
+     "value": 108.19,
+     "verdict": "na"
+    },
+    {
+     "label": "SMGD",
+     "value": 46.72,
+     "verdict": "unk"
+    },
+    {
+     "label": "PAR",
+     "value": 47.72,
+     "verdict": "ok",
+     "emphasis": true
+    },
+    {
+     "label": "WorldGen",
+     "value": 67.11,
+     "verdict": "ng"
+    },
+    {
+     "label": "Matrix-3D",
+     "value": 60.91,
+     "verdict": "ng"
+    },
+    {
+     "label": "LayerPano3D",
+     "value": 62.82,
+     "verdict": "ng"
+    },
+    {
+     "label": "HunyuanWorld 1.0",
+     "value": 76.75,
+     "verdict": "ng"
+    },
+    {
+     "label": "DiT360",
+     "value": 42.88,
+     "verdict": "ng"
+    }
+   ]
+  },
+  {
+   "title": "FAED",
+   "metric": "FAED",
+   "lower_is_better": true,
+   "digits": 2,
+   "rows": [
+    {
+     "label": "PanFusion",
+     "value": 11.06,
+     "verdict": "unk"
+    },
+    {
+     "label": "MVDiffusion",
+     "value": 4.39,
+     "verdict": "na"
+    },
+    {
+     "label": "SMGD",
+     "value": 3.29,
+     "verdict": "unk"
+    },
+    {
+     "label": "PAR",
+     "value": 2.97,
+     "verdict": "ok",
+     "emphasis": true
+    },
+    {
+     "label": "WorldGen",
+     "value": 3.29,
+     "verdict": "ng"
+    },
+    {
+     "label": "Matrix-3D",
+     "value": 3.08,
+     "verdict": "ng"
+    },
+    {
+     "label": "LayerPano3D",
+     "value": 2.98,
+     "verdict": "ng"
+    },
+    {
+     "label": "HunyuanWorld 1.0",
+     "value": 2.91,
+     "verdict": "ng"
+    },
+    {
+     "label": "DiT360",
+     "value": 2.91,
+     "verdict": "ng"
+    }
+   ]
+  }
+ ],
+ "caption": "FID は ERP 画像全体の分布の近さ、FAED はパノラマ専用の特徴での近さ(いずれも低いほど良い)。MVDiffusion は上下の視野を含まないため候補外。",
+ "details_label": "表A の全指標(11指標)を表示",
+ "details_html": "<div class=\"table-wrap\"><table>\n<thead><tr><th>手法</th><th class=\"n\">FID↓</th><th class=\"n\">FID<sub>clip</sub>↓</th><th class=\"n\">FID<sub>pole</sub>↓</th><th class=\"n\">FID<sub>equ</sub>↓</th><th class=\"n\">FAED↓</th><th class=\"n\">IS↑</th><th class=\"n\">CS↑</th><th class=\"n\">QA<sub>quality</sub>↑</th><th class=\"n\">QA<sub>aesthetic</sub>↑</th><th class=\"n\">BRISQUE↓</th><th class=\"n\">NIQE↓</th></tr></thead>\n<tbody>\n<tr><td>PanFusion</td><td class=\"n\">124.87</td><td class=\"n\">120.75</td><td class=\"n\">182.09</td><td class=\"n\">108.12</td><td class=\"n\">11.06</td><td class=\"n\">1.30</td><td class=\"n\">28.35</td><td class=\"n\">3.83</td><td class=\"n\">3.56</td><td class=\"n\">27.38</td><td class=\"n\">4.31</td></tr>\n<tr><td>MVDiffusion</td><td class=\"n\">108.19</td><td class=\"n\">117.26</td><td class=\"n\">—</td><td class=\"n\">—</td><td class=\"n\">4.39</td><td class=\"n\">1.58</td><td class=\"n\">34.65</td><td class=\"n\">3.97</td><td class=\"n\">3.25</td><td class=\"n\">44.79</td><td class=\"n\">4.91</td></tr>\n<tr><td>SMGD</td><td class=\"n\">46.72</td><td class=\"n\">45.04</td><td class=\"n\">65.69</td><td class=\"n\">34.84</td><td class=\"n\">3.29</td><td class=\"n\">1.40</td><td class=\"n\">31.14</td><td class=\"n\">4.05</td><td class=\"n\">3.77</td><td class=\"n\">30.35</td><td class=\"n\">4.75</td></tr>\n<tr><td>PAR</td><td class=\"n\">47.72</td><td class=\"n\">47.26</td><td class=\"n\">76.93</td><td class=\"n\">27.39</td><td class=\"n\">2.97</td><td class=\"n\">1.34</td><td class=\"n\">33.85</td><td class=\"n\">3.91</td><td class=\"n\">3.54</td><td class=\"n\">32.26</td><td class=\"n\">4.38</td></tr>\n<tr><td>WorldGen</td><td class=\"n\">67.11</td><td class=\"n\">62.97</td><td class=\"n\">79.32</td><td class=\"n\">33.45</td><td class=\"n\">3.29</td><td class=\"n\">1.40</td><td class=\"n\">34.61</td><td class=\"n\">4.30</td><td class=\"n\">3.59</td><td class=\"n\">32.31</td><td class=\"n\">4.82</td></tr>\n<tr><td>Matrix-3D</td><td class=\"n\">60.91</td><td class=\"n\">56.70</td><td class=\"n\">77.21</td><td class=\"n\">26.73</td><td class=\"n\">3.08</td><td class=\"n\">1.56</td><td class=\"n\">34.59</td><td class=\"n\">4.48</td><td class=\"n\">3.78</td><td class=\"n\">16.37</td><td class=\"n\">3.95</td></tr>\n<tr><td>LayerPano3D</td><td class=\"n\">62.82</td><td class=\"n\">60.34</td><td class=\"n\">80.37</td><td class=\"n\">38.67</td><td class=\"n\">2.98</td><td class=\"n\">1.50</td><td class=\"n\">34.40</td><td class=\"n\">4.73</td><td class=\"n\">3.93</td><td class=\"n\">33.91</td><td class=\"n\">3.79</td></tr>\n<tr><td>HunyuanWorld 1.0</td><td class=\"n\">76.75</td><td class=\"n\">75.65</td><td class=\"n\">106.58</td><td class=\"n\">41.75</td><td class=\"n\">2.91</td><td class=\"n\">1.53</td><td class=\"n\">34.73</td><td class=\"n\">4.67</td><td class=\"n\">3.85</td><td class=\"n\">39.12</td><td class=\"n\">5.18</td></tr>\n<tr><td>DiT360</td><td class=\"n\">42.88</td><td class=\"n\">41.60</td><td class=\"n\">50.88</td><td class=\"n\">24.77</td><td class=\"n\">2.91</td><td class=\"n\">1.60</td><td class=\"n\">34.68</td><td class=\"n\">4.69</td><td class=\"n\">4.19</td><td class=\"n\">10.25</td><td class=\"n\">3.72</td></tr>\n</tbody></table></div>\n<p class=\"note\">出典: DiT360 Table 1(著者報告)⟦dit360⟧。Canvas360 の Table 1 は、同じ著者グループの同じ値を再掲したうえで自手法を加えている⟦canvas360⟧。</p>"
+}

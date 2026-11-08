@@ -1,0 +1,110 @@
+{
+ "id": "q-b",
+ "tag": "表B",
+ "title": "PAR の FID は DiT360 とほぼ同じだが、上下の面では差が開く",
+ "meta": "Matterport3D テスト集合(DiT360 の整備版)・複数シードの平均・8手法・計測: SHERPA の著者⟦sherpa⟧",
+ "emphasis_label": "推奨候補(PAR)",
+ "panels": [
+  {
+   "title": "FID(キューブ面)",
+   "metric": "FID",
+   "lower_is_better": true,
+   "digits": 2,
+   "rows": [
+    {
+     "label": "Diffusion360",
+     "value": 56.45,
+     "verdict": "cond"
+    },
+    {
+     "label": "DiT360",
+     "value": 32.67,
+     "verdict": "ng"
+    },
+    {
+     "label": "PanFusion",
+     "value": 51.63,
+     "verdict": "unk"
+    },
+    {
+     "label": "SMGD",
+     "value": 38.76,
+     "verdict": "unk"
+    },
+    {
+     "label": "UniPano",
+     "value": 69.13,
+     "verdict": "na"
+    },
+    {
+     "label": "PAR",
+     "value": 32.73,
+     "verdict": "ok",
+     "emphasis": true
+    },
+    {
+     "label": "HunyuanWorld 1.0",
+     "value": 63.3,
+     "verdict": "ng"
+    },
+    {
+     "label": "SHERPA",
+     "value": 27.8,
+     "verdict": "na"
+    }
+   ]
+  },
+  {
+   "title": "Polar FID(上下の面)",
+   "metric": "Polar FID",
+   "lower_is_better": true,
+   "digits": 2,
+   "rows": [
+    {
+     "label": "Diffusion360",
+     "value": 95.83,
+     "verdict": "cond"
+    },
+    {
+     "label": "DiT360",
+     "value": 79.16,
+     "verdict": "ng"
+    },
+    {
+     "label": "PanFusion",
+     "value": 110.82,
+     "verdict": "unk"
+    },
+    {
+     "label": "SMGD",
+     "value": 98.63,
+     "verdict": "unk"
+    },
+    {
+     "label": "UniPano",
+     "value": 154.75,
+     "verdict": "na"
+    },
+    {
+     "label": "PAR",
+     "value": 94.0,
+     "verdict": "ok",
+     "emphasis": true
+    },
+    {
+     "label": "HunyuanWorld 1.0",
+     "value": 124.49,
+     "verdict": "ng"
+    },
+    {
+     "label": "SHERPA",
+     "value": 66.29,
+     "verdict": "na"
+    }
+   ]
+  }
+ ],
+ "caption": "Polar FID はキューブマップの上下の面だけで計った FID で、天頂・天底の破綻が出やすい部分を見る。360°動画の手法(PanoWan、ViewPoint)は対象外のため棒から外し、数値表にだけ残した。",
+ "details_label": "表B の全指標(4指標、±は標準偏差)を表示",
+ "details_html": "<div class=\"table-wrap\"><table>\n<thead><tr><th>手法</th><th class=\"n\">FID↓</th><th class=\"n\">IS↑</th><th class=\"n\">CLIP↑</th><th class=\"n\">Polar FID↓</th></tr></thead>\n<tbody>\n<tr><td>Diffusion360</td><td class=\"n\">56.45 ± 3.77</td><td class=\"n\">6.86 ± 0.36</td><td class=\"n\">28.78 ± 0.40</td><td class=\"n\">95.83 ± 4.07</td></tr>\n<tr><td>DiT360</td><td class=\"n\">32.67 ± 1.01</td><td class=\"n\">7.28 ± 0.19</td><td class=\"n\">30.96 ± 0.23</td><td class=\"n\">79.16 ± 3.12</td></tr>\n<tr><td>PanFusion</td><td class=\"n\">51.63 ± 0.44</td><td class=\"n\">8.32 ± 0.05</td><td class=\"n\">29.12 ± 0.06</td><td class=\"n\">110.82 ± 2.19</td></tr>\n<tr><td>SMGD</td><td class=\"n\">38.76 ± 1.49</td><td class=\"n\">5.21 ± 0.17</td><td class=\"n\">27.60 ± 0.30</td><td class=\"n\">98.63 ± 4.87</td></tr>\n<tr><td>UniPano</td><td class=\"n\">69.13 ± 0.67</td><td class=\"n\">7.84 ± 0.12</td><td class=\"n\">29.40 ± 0.09</td><td class=\"n\">154.75 ± 2.05</td></tr>\n<tr><td>PanoWan(360°動画)</td><td class=\"n\">44.24 ± 0.34</td><td class=\"n\">8.56 ± 0.01</td><td class=\"n\">30.57 ± 0.08</td><td class=\"n\">94.12 ± 0.07</td></tr>\n<tr><td>PAR</td><td class=\"n\">32.73 ± 0.41</td><td class=\"n\">7.74 ± 0.07</td><td class=\"n\">30.73 ± 0.17</td><td class=\"n\">94.00 ± 0.66</td></tr>\n<tr><td>ViewPoint(360°動画)</td><td class=\"n\">62.08 ± 0.42</td><td class=\"n\">7.53 ± 0.00</td><td class=\"n\">28.38 ± 0.02</td><td class=\"n\">128.87 ± 0.41</td></tr>\n<tr><td>HunyuanWorld 1.0</td><td class=\"n\">63.30 ± 1.96</td><td class=\"n\">6.29 ± 0.19</td><td class=\"n\">31.54 ± 0.18</td><td class=\"n\">124.49 ± 6.08</td></tr>\n<tr><td>SHERPA</td><td class=\"n\">27.80 ± 0.24</td><td class=\"n\">7.42 ± 0.15</td><td class=\"n\">30.75 ± 0.01</td><td class=\"n\">66.29 ± 0.23</td></tr>\n</tbody></table></div>\n<p class=\"note\">出典: SHERPA Table 1(著者報告。比較対象は公式の公開パイプラインで生成し、1024×512 に揃えて評価)⟦sherpa⟧。</p>"
+}

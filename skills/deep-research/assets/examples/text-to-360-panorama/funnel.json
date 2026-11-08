@@ -1,0 +1,123 @@
+{
+ "title": "品質上位の手法で最後まで残るのは PAR だけ",
+ "key_label": "表A〜Cで上位の手法(数値は各表の主指標)",
+ "emphasis_label": "推奨候補(冒頭のカード)",
+ "stages": [
+  {
+   "label": "調査した手法・モデル",
+   "count": 40
+  },
+  {
+   "label": "実装が公開されている",
+   "count": 26,
+   "dropped": [
+    {
+     "name": "SHERPA",
+     "note": "表B FID 27.8",
+     "key": true
+    },
+    "HORIZON",
+    "EdgeRelight360",
+    "PanoFree",
+    "DiffPano",
+    "CubeDiff",
+    "Omni²",
+    "UniPano",
+    "TanDiT",
+    "JoPano",
+    "LatentHDR",
+    "Canvas360",
+    "PanoCtrl",
+    "LF-MultiDiffusion"
+   ]
+  },
+  {
+   "label": "非商用の層を含まない",
+   "count": 14,
+   "drop_note": "外れた12件のうち10件はベースが BFL の非商用モデル(FLUX.1 [dev] / FLUX.2 [klein] 9B)",
+   "dropped": [
+    {
+     "name": "DiT360",
+     "note": "表A FID 42.9",
+     "key": true
+    },
+    {
+     "name": "SpheRoPE",
+     "note": "表C FAED 25.4",
+     "key": true
+    },
+    "Text2Light",
+    "SphereDiff",
+    "OmniX",
+    "Ctrl-Room",
+    "LayerPano3D",
+    "HunyuanWorld 1.0",
+    "Matrix-3D",
+    "WorldGen",
+    "FLUX.1 LoRA 群",
+    "klein-9B LoRA 群"
+   ]
+  },
+  {
+   "label": "全層にライセンス表記がある",
+   "count": 10,
+   "dropped": [
+    {
+     "name": "SMGD",
+     "note": "表C FAED 33.6",
+     "key": true
+    },
+    "PanFusion",
+    "StitchDiffusion",
+    "SDXL 360 Diffusion"
+   ]
+  }
+ ],
+ "result": [
+  {
+   "name": "Qwen 360 Diffusion",
+   "note": "定量評価なし",
+   "emphasis": true
+  },
+  {
+   "name": "PAR",
+   "note": "表A〜Cで上位",
+   "emphasis": true
+  },
+  {
+   "name": "360VIEW-REDMOND",
+   "note": "定量評価なし"
+  },
+  {
+   "name": "CedarC 360",
+   "note": "定量評価なし"
+  },
+  {
+   "name": "Krea2-360 LoRA",
+   "note": "条件付き"
+  },
+  {
+   "name": "Diffusion360",
+   "note": "条件付き・表B/C"
+  },
+  {
+   "name": "StochSync",
+   "note": "条件付き"
+  },
+  {
+   "name": "LDM3D-pano",
+   "note": "条件付き"
+  },
+  {
+   "name": "360Redmond",
+   "note": "条件付き"
+  },
+  {
+   "name": "360 Diffusion SD1.5",
+   "note": "条件付き"
+  }
+ ],
+ "note": "残った10件には、出力を他のAIの学習に使うことを禁じるものはない。条件付きのうち OpenRAIL 系の5件は、出力で学習したモデルが派生物として扱われる(§4.1)。共通の評価を持つのは PAR と Diffusion360 だけである(§5)。",
+ "aria_label": "調査した40件から、実装の公開で26件、非商用の層を含まないもので14件、全層にライセンス表記があるもので10件に絞られる。品質上位の SHERPA は実装が非公開、DiT360 と SpheRoPE は非商用、SMGD はコードのライセンス表記がなく外れ、品質上位で残るのは PAR だけである。",
+ "caption": "条件は上から順に課し、各手法は最初に満たさなかった条件の行で数えた。学習不要の手法はコードの公開を実装の公開とみなした。対象は §8 の論文のうち MVDiffusion を除く30本と、論文のないモデル10件。同じ作者がベースだけ変えた LoRA と、FLUX.1 [dev] 系・FLUX.2 [klein] 9B 系のコミュニティ LoRA はそれぞれ1件と数えた。「ほかN件」の名前はポインタを重ねると出る。各層の判定と根拠は §4、品質の数値は §5.1。"
+}

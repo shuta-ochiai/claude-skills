@@ -1,0 +1,446 @@
+<title>__TITLE__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;700&display=swap">
+<style>
+/* layout: 上に固定のツールバー、広い画面では左に指摘の索引、右に指摘カードを縦に並べる */
+:root {
+  --bg: #f3f4f7;
+  --surface: #ffffff;
+  --sunken: #eef1f5;
+  --ink: #1c2330;
+  --muted: #5a6373;
+  --line: #dce0e8;
+  --accent: #0f6b66;
+  --accent-soft: #e2f1ef;
+  --must: #cf222e;
+  --should: #d9a400;
+  --nit: #2f6fd6;
+  --target: #fff5c7;
+  --target-edge: #e2bd3a;
+  --add-mark: #1a7f37;
+  --add-bg: #e6f5ea;
+  --del-mark: #c62828;
+  --del-bg: #fcebea;
+  --warn-bg: #fff0e3;
+  --warn-ink: #9a3412;
+  --tok-kw: #8250df;
+  --tok-str: #0a3069;
+  --tok-com: #6e7781;
+  --tok-num: #0550ae;
+  --tok-fn: #6639ba;
+  --tok-lit: #953800;
+  --font-body: "IBM Plex Sans JP", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --bar-h: 64px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11141a; --surface: #191d25; --sunken: #141820; --ink: #e3e7ee; --muted: #98a1b0; --line: #2b313c;
+    --accent: #52b5ad; --accent-soft: #173431; --must: #ff6b6b; --should: #f2c94c; --nit: #6ea8ff;
+    --target: #352f17; --target-edge: #8a7425; --add-mark: #3fb950; --add-bg: #15301e; --del-mark: #f47067; --del-bg: #3a1c1f;
+    --warn-bg: #3a2413; --warn-ink: #fdba74; --tok-kw: #d2a8ff; --tok-str: #a5d6ff; --tok-com: #8b949e; --tok-num: #79c0ff;
+    --tok-fn: #d2a8ff; --tok-lit: #ffa657; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11141a; --surface: #191d25; --sunken: #141820; --ink: #e3e7ee; --muted: #98a1b0; --line: #2b313c;
+  --accent: #52b5ad; --accent-soft: #173431; --must: #ff6b6b; --should: #f2c94c; --nit: #6ea8ff;
+  --target: #352f17; --target-edge: #8a7425; --add-mark: #3fb950; --add-bg: #15301e; --del-mark: #f47067; --del-bg: #3a1c1f;
+  --warn-bg: #3a2413; --warn-ink: #fdba74; --tok-kw: #d2a8ff; --tok-str: #a5d6ff; --tok-com: #8b949e; --tok-num: #79c0ff;
+  --tok-fn: #d2a8ff; --tok-lit: #ffa657; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 14.5px/1.75 var(--font-body); }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+code, pre, .mono { font-family: var(--font-mono); font-size: 0.9em; }
+:not(pre) > code { background: var(--sunken); border: 1px solid var(--line); border-radius: 4px; padding: 0 0.3em; overflow-wrap: anywhere; }
+
+.wrap { max-width: 1280px; margin: 0 auto; padding-inline: 16px; padding-block: 20px 64px; }
+.top { display: grid; gap: 6px; padding-block-end: 14px; }
+.eyebrow { font-size: 12px; letter-spacing: 0.08em; color: var(--muted); }
+h1 { margin: 0; font-size: 20px; line-height: 1.45; font-weight: 700; text-wrap: balance; }
+h1 .pr { font-family: var(--font-mono); font-weight: 500; color: var(--muted); margin-inline-end: 0.4em; }
+.overview { margin-block: 4px 18px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; font-size: 14.5px; line-height: 1.75; }
+.overview h2 { margin: 0 0 8px; font-size: 13px; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+.overview p, .overview ul { margin: 0 0 8px; } .overview > :last-child { margin-block-end: 0; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--muted); font-size: 13px; }
+.meta .mono { color: var(--ink); }
+.meta .add { color: var(--add-mark); } .meta .del { color: var(--del-mark); }
+
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-block-end: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding-block: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: inherit; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.chip:disabled { opacity: 0.45; cursor: default; }
+.chip .count { font-variant-numeric: tabular-nums; color: var(--muted); }
+.status { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.status b { color: var(--ink); font-weight: 500; }
+.spacer { flex: 1 1 auto; }
+.btn { font: inherit; font-size: 13px; padding: 4px 12px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent);
+  color: var(--surface); cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:disabled { opacity: 0.45; cursor: default; }
+#copy-fallback { flex: 1 1 100%; font: 13px var(--font-mono); padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--surface); color: var(--ink); }
+
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.dot.must { background: var(--must); } .dot.should { background: var(--should); } .dot.nit { background: var(--nit); }
+
+.layout { display: grid; gap: 20px; padding-block-start: 16px; }
+.index { display: none; }
+@media (min-width: 1040px) {
+  .layout { grid-template-columns: 270px minmax(0, 1fr); align-items: start; }
+  .index { display: grid; gap: 2px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--bar-h) + 12px);
+    max-height: calc(100vh - var(--bar-h) - 32px); overflow-y: auto; padding-inline-end: 4px; }
+}
+.ix { display: grid; grid-template-columns: 1.6em 12px minmax(0, 1fr); gap: 2px 8px; align-items: baseline; padding: 6px 8px;
+  border-radius: 6px; color: var(--ink); text-decoration: none; font-size: 13px; line-height: 1.5; }
+.ix:hover { background: var(--surface); }
+.ix .n { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+.ix .dot { align-self: center; }
+.ix .h { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.ix .l { grid-column: 3; font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); overflow-wrap: anywhere; }
+.ix.seen .h::before { content: "✓ "; color: var(--accent); }
+.ix.off .h { text-decoration: line-through; color: var(--muted); }
+
+main { display: grid; gap: 18px; min-width: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: grid; gap: 12px;
+  min-width: 0; scroll-margin-top: calc(var(--bar-h) + 16px); }
+.card.seen { opacity: 0.62; }
+.card.off { border-style: dashed; }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
+.head .n { font-family: var(--font-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.sev { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; letter-spacing: 0.04em; padding: 1px 9px;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--sunken); align-self: center; }
+.head h2 { margin: 0; font-size: 16.5px; line-height: 1.5; font-weight: 700; flex: 1 1 20em; min-width: 0; text-wrap: balance; }
+.toggles { display: flex; gap: 14px; font-size: 13px; color: var(--muted); margin-inline-start: auto; }
+.toggles label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; white-space: nowrap; }
+.toggles input { accent-color: var(--accent); width: 15px; height: 15px; }
+.loc { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 12.5px; }
+.loc a, .loc span.path { font-family: var(--font-mono); overflow-wrap: anywhere; }
+.badge { font-size: 11.5px; padding: 0 7px; border-radius: 4px; border: 1px solid var(--line); color: var(--muted); }
+.badge.warn { border-color: var(--warn-ink); color: var(--warn-ink); }
+.warns { background: var(--warn-bg); color: var(--warn-ink); border-radius: 6px; padding: 6px 10px; font-size: 13px; }
+.warns p { margin: 0; }
+
+.code { border: 1px solid var(--line); border-radius: 6px; background: var(--sunken); overflow-x: auto; }
+.code table { border-collapse: collapse; width: 100%; font: 12.5px/1.6 var(--font-mono); }
+.code td { padding: 0 10px 0 0; vertical-align: top; }
+.code td.g { width: 1.6em; padding: 0 0 0 8px; color: var(--add-mark); user-select: none; }
+.code td.ln { width: 1%; text-align: right; color: var(--muted); padding-inline: 4px 12px; user-select: none; font-variant-numeric: tabular-nums; }
+.code td.c { white-space: pre; }
+.code tr.t td { background: var(--target); }
+.code tr.t td.g { box-shadow: inset 3px 0 0 var(--target-edge); }
+.code tr.minus td.g { color: var(--del-mark); }
+.code tr.del td { background: var(--del-bg); } .code tr.del td.g { color: var(--del-mark); }
+.code tr.ins td { background: var(--add-bg); } .code tr.ins td.g { color: var(--add-mark); }
+.code .more td { color: var(--muted); text-align: center; }
+.code .cap { font: 12px var(--font-body); color: var(--muted); padding: 4px 10px; border-block-end: 1px solid var(--line); background: var(--surface); }
+pre.block { margin: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--sunken); overflow-x: auto;
+  font: 12.5px/1.6 var(--font-mono); }
+
+.kv { display: grid; grid-template-columns: 5em minmax(0, 1fr); gap: 6px 12px; margin: 0; }
+.kv dt { font-size: 12px; letter-spacing: 0.06em; color: var(--muted); padding-block-start: 3px; }
+.kv dd { margin: 0; min-width: 0; }
+.kv dd.fix { font-weight: 500; }
+.refs { display: grid; gap: 2px; font-size: 13px; color: var(--muted); }
+.refs code { font-size: 12px; }
+
+details { border-block-start: 1px solid var(--line); padding-block-start: 8px; }
+details > summary { cursor: pointer; font-size: 13px; color: var(--muted); }
+details[open] > summary { margin-block-end: 10px; }
+.ev { display: grid; gap: 8px; }
+.ev + .ev { margin-block-start: 12px; }
+.ev .lab { font-size: 13px; }
+.ev .lab .mono { color: var(--muted); font-size: 12px; margin-inline-start: 6px; overflow-wrap: anywhere; }
+.note { font-size: 13.5px; }
+.note p, .note ul { margin: 0 0 6px; }
+
+.gh { border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; font: 14px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", sans-serif;
+  overflow-wrap: anywhere; min-width: 0; }
+.gh p { margin: 0 0 8px; } .gh p:last-child { margin: 0; }
+.gh pre { margin: 0 0 8px; padding: 10px 12px; background: var(--sunken); border-radius: 6px; overflow-x: auto; font: 12.5px/1.6 var(--font-mono); }
+.gh .code { margin-block-end: 8px; }
+.raw-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-block: 12px 6px; font-size: 12px; color: var(--muted); }
+pre.raw { margin: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--sunken); white-space: pre-wrap;
+  overflow-wrap: anywhere; font: 12.5px/1.6 var(--font-mono); max-height: 360px; overflow-y: auto; }
+
+.foot { margin-block-start: 28px; border-block-start: 1px solid var(--line); padding-block-start: 14px; }
+.empty { padding: 32px; text-align: center; color: var(--muted); background: var(--surface); border: 1px dashed var(--line); border-radius: 10px; }
+.toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 20px); transform: translateX(-50%); background: var(--ink);
+  color: var(--bg); padding: 6px 14px; border-radius: 6px; font-size: 13px; }
+
+.hljs-keyword, .hljs-built_in, .hljs-type, .hljs-selector-tag, .hljs-meta .hljs-keyword { color: var(--tok-kw); }
+.hljs-string, .hljs-regexp, .hljs-attr, .hljs-symbol { color: var(--tok-str); }
+.hljs-comment, .hljs-quote, .hljs-meta { color: var(--tok-com); }
+.hljs-number, .hljs-literal, .hljs-variable.language_ { color: var(--tok-num); }
+.hljs-title, .hljs-title.function_, .hljs-title.class_, .hljs-section { color: var(--tok-fn); }
+.hljs-params, .hljs-subst { color: var(--ink); }
+.hljs-attribute, .hljs-name, .hljs-tag { color: var(--tok-lit); }
+.hljs-addition { color: var(--add-mark); } .hljs-deletion { color: var(--del-mark); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">レビュー案 · 投稿前の確認</div>
+    <h1 id="title"></h1>
+    <div class="meta" id="meta"></div>
+  </header>
+  <section class="overview" id="overview" hidden></section>
+  <div class="bar" id="bar">
+    <div class="chips" id="chips" role="group" aria-label="致命度で絞り込む"></div>
+    <button class="chip" id="unseen" type="button" aria-pressed="false">未確認だけ</button>
+    <span class="spacer"></span>
+    <span class="status" id="status"></span>
+    <button class="btn" id="copy-order" type="button">投稿の指示をコピー</button>
+    <input id="copy-fallback" readonly hidden aria-label="コピーする文">
+  </div>
+  <div class="layout">
+    <nav class="index" id="index" aria-label="指摘の一覧"></nav>
+    <main id="cards"></main>
+  </div>
+  <footer class="foot" id="foot" hidden></footer>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/15.0.12/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+<script type="application/json" id="data">/*__DATA__*/</script>
+<script>
+(() => {
+  const D = JSON.parse(document.getElementById("data").textContent);
+  const F = D.findings;
+  const SEV = [["must", "Must"], ["should", "Should"], ["nit", "Nit"]];
+  const KEY = "review:" + (D.repo || "") + "#" + (D.pr || D.head_branch || "") + "@" + (D.head || "worktree");
+  const state = { post: {}, seen: {}, filter: "all", unseenOnly: false };
+  try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const isPosted = (n) => state.post[n] !== false;
+
+  // markdown の inline 部分 (`code`, **bold**, [link](url)) だけを描く
+  function inline(s) {
+    return String(s ?? "").split(/(`[^`]+`)/).map((seg) => {
+      if (/^`[^`]+`$/.test(seg)) return "<code>" + esc(seg.slice(1, -1)) + "</code>";
+      return esc(seg)
+        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    }).join("");
+  }
+  function blocks(s) {
+    return String(s ?? "").trim().split(/\n{2,}/).map((b) => {
+      if (b.startsWith("```")) return '<pre class="block">' + esc(b.replace(/^```\w*\n?/, "").replace(/\n?```$/, "")) + "</pre>";
+      const lines = b.split("\n");
+      if (lines.every((l) => /^\s*[-*] /.test(l))) return "<ul>" + lines.map((l) => "<li>" + inline(l.replace(/^\s*[-*] /, "")) + "</li>").join("") + "</ul>";
+      return "<p>" + lines.map(inline).join("<br>") + "</p>";
+    }).join("");
+  }
+
+  function hl(text, lang) {
+    if (window.hljs && lang && hljs.getLanguage(lang)) {
+      try { return hljs.highlight(text, { language: lang, ignoreIllegals: true }).value; } catch (e) {}
+    }
+    return esc(text);
+  }
+  // まとめて色付けしてから行に分け、行をまたぐ span を各行で閉じ直す
+  function hlLines(lines, lang) {
+    const out = []; const stack = []; let cur = "";
+    for (const tok of hl(lines.join("\n"), lang).split(/(<span[^>]*>|<\/span>|\n)/)) {
+      if (!tok) continue;
+      if (tok === "\n") { out.push(cur + "</span>".repeat(stack.length)); cur = stack.join(""); }
+      else if (tok.startsWith("<span")) { stack.push(tok); cur += tok; }
+      else if (tok === "</span>") { stack.pop(); cur += tok; }
+      else cur += tok;
+    }
+    out.push(cur);
+    return out;
+  }
+
+  function excerptHTML(ex, caption) {
+    if (!ex) return "";
+    const code = hlLines(ex.rows.map((r) => r.text), ex.lang);
+    const minus = ex.sign !== "+";
+    // 新規ファイルのように全行が変更行なら記号はノイズなので出さない
+    const sign = ex.rows.every((r) => r.mark) ? "" : ex.sign;
+    const rows = ex.rows.map((r, i) =>
+      `<tr class="${r.target ? "t" : ""} ${minus ? "minus" : ""}"><td class="g">${r.mark ? sign : ""}</td>` +
+      `<td class="ln">${r.n}</td><td class="c">${code[i] || " "}</td></tr>`).join("");
+    const more = ex.truncated ? '<tr class="more"><td colspan="3">…</td></tr>' : "";
+    return `<div class="code">${caption ? `<div class="cap">${caption}</div>` : ""}<table>${rows}${more}</table></div>`;
+  }
+  function diffHTML(f, newText) {
+    const oldLines = f.old_lines || [];
+    const newLines = String(newText).replace(/\n$/, "").split("\n");
+    const o = hlLines(oldLines, f.lang), n = hlLines(newLines, f.lang);
+    const range = f.end !== f.start ? `L${f.start}–${f.end}` : `L${f.start}`;
+    const del = o.map((c, i) => `<tr class="del"><td class="g">−</td><td class="ln">${f.start + i}</td><td class="c">${c || " "}</td></tr>`).join("");
+    const ins = n.map((c) => `<tr class="ins"><td class="g">+</td><td class="ln"></td><td class="c">${c || " "}</td></tr>`).join("");
+    return `<div class="code"><div class="cap">提案された変更 · ${range} を置き換え</div><table>${del}${ins}</table></div>`;
+  }
+
+  function changeHTML(f) {
+    if (f.suggestion != null) return diffHTML(f, f.suggestion);
+    if (f.code) return `<pre class="block"><code>${hlLines(f.code.text.replace(/\n$/, "").split("\n"), f.code.lang).join("\n")}</code></pre>`;
+    return "";
+  }
+
+  function ghHTML(f) {
+    if (!window.marked) return "";
+    const box = document.createElement("div");
+    box.className = "gh";
+    box.innerHTML = marked.parse(f.body, { gfm: true, breaks: true });
+    box.querySelectorAll("pre > code").forEach((el) => {
+      const pre = el.parentElement;
+      const lang = (el.className.match(/language-(\S+)/) || [])[1];
+      if (lang === "suggestion") {
+        const tmp = document.createElement("div");
+        tmp.innerHTML = diffHTML(f, el.textContent);
+        pre.replaceWith(tmp.firstElementChild);
+      } else {
+        el.innerHTML = hl(el.textContent.replace(/\n$/, ""), lang);
+      }
+    });
+    return box.outerHTML;
+  }
+
+  const DIFF_BADGE = { all: ["変更行", ""], partial: ["一部が変更行", ""], none: ["変更行ではない", "warn"] };
+
+  function cardHTML(f) {
+    const loc = f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.loc)}</a>` : `<span class="path">${esc(f.loc)}</span>`;
+    const badge = f.in_diff ? `<span class="badge ${DIFF_BADGE[f.in_diff][1]}">${DIFF_BADGE[f.in_diff][0]}</span>` : "";
+    const warns = f.warnings.length ? `<div class="warns">${f.warnings.map((w) => `<p>${esc(w)}</p>`).join("")}</div>` : "";
+    const kv = [`<dt>問題</dt><dd>${inline(f.problem)}</dd>`];
+    if (f.confirm) kv.push(`<dt>確認</dt><dd>${inline(f.confirm)}</dd>`);
+    kv.push(`<dt>対応案</dt><dd class="fix">${inline(f.fix)}</dd>`);
+    const refs = [];
+    if (f.same_as.length) refs.push(`<div>同様の箇所: ${f.same_as.map((s) => `<code>${esc(s)}</code>`).join(", ")}</div>`);
+    if (f.cause.length) refs.push(`<div>原因（差分外）: ${f.cause.map((s) => `<code>${esc(s)}</code>`).join(", ")}</div>`);
+    const evCount = f.evidence.length + (f.note ? 1 : 0);
+    const ev = evCount ? `<details class="evidence"><summary>根拠 ${evCount} 件（投稿されない確認用メモ）</summary>` +
+      (f.note ? `<div class="note ev">${blocks(f.note)}</div>` : "") +
+      f.evidence.map((e) => `<div class="ev"><div class="lab">${inline(e.label)}` +
+        (e.path ? `<span class="mono">${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.path)}:${esc(e.range)}</a>` : `${esc(e.path)}:${esc(e.range)}`}</span>` : "") +
+        `</div>${e.note ? `<div class="note">${blocks(e.note)}</div>` : ""}${excerptHTML(e.excerpt)}</div>`).join("") +
+      "</details>" : "";
+    const gh = ghHTML(f);
+    return `<article class="card" id="f${f.n}" data-n="${f.n}" data-sev="${f.severity}">
+      <div class="head">
+        <span class="n">#${f.n}</span>
+        <span class="sev"><i class="dot ${f.severity}"></i>${f.label}</span>
+        <h2>${inline(f.heading)}</h2>
+        <div class="toggles">
+          <label><input type="checkbox" id="post-${f.n}" data-kind="post" data-n="${f.n}">投稿する</label>
+          <label><input type="checkbox" id="seen-${f.n}" data-kind="seen" data-n="${f.n}">確認した</label>
+        </div>
+      </div>
+      <div class="loc">${loc}${badge}</div>
+      ${warns}
+      ${excerptHTML(f.excerpt)}
+      <dl class="kv">${kv.join("")}</dl>
+      ${changeHTML(f)}
+      ${refs.length ? `<div class="refs">${refs.join("")}</div>` : ""}
+      ${ev}
+      <details class="preview"><summary>GitHub に投稿される本文</summary>${gh}
+        <div class="raw-head"><span>markdown</span><button class="btn ghost" type="button" data-copy="${f.n}">本文をコピー</button></div>
+        <pre class="raw">${esc(f.body)}</pre>
+      </details>
+    </article>`;
+  }
+
+  // ヘッダ
+  $("title").innerHTML = (D.pr ? `<span class="pr">#${D.pr}</span>` : "") + esc(D.pr_title || D.head_branch || "レビュー");
+  const st = D.stats || {};
+  $("meta").innerHTML = [
+    `<span class="mono">${esc(D.head_branch || "")}</span> → <span class="mono">${esc(D.base_branch || "")}</span>`,
+    `<span>${st.files ?? "?"} files <span class="add">+${st.insertions ?? "?"}</span> <span class="del">−${st.deletions ?? "?"}</span></span>`,
+    D.head_short ? `<span>head <span class="mono">${esc(D.head_short)}</span></span>` : "<span>作業ツリー</span>",
+    D.pr_url ? `<a href="${esc(D.pr_url)}" target="_blank" rel="noopener">GitHub で開く</a>` : "",
+  ].filter(Boolean).join("");
+
+  if (D.overview) { $("overview").hidden = false; $("overview").innerHTML = "<h2>この PR の概要</h2>" + blocks(D.overview); }
+
+  // 本体
+  if (!F.length) {
+    $("cards").innerHTML = '<div class="empty">指摘なし</div>';
+  } else {
+    $("cards").innerHTML = F.map(cardHTML).join("");
+    $("index").innerHTML = F.map((f) => `<a class="ix" href="#f${f.n}" data-n="${f.n}"><span class="n">${f.n}</span><i class="dot ${f.severity}"></i>` +
+      `<span class="h">${inline(f.heading)}</span><span class="l">${esc(f.loc.split("/").pop())}</span></a>`).join("");
+  }
+  const foot = [["適用した規約", D.rules], ["対象外", D.excluded], ["未確認", D.unverified]].filter(([, v]) => v);
+  if (foot.length) { $("foot").hidden = false; $("foot").innerHTML = `<dl class="kv">${foot.map(([k, v]) => `<dt>${k}</dt><dd>${inline(v)}</dd>`).join("")}</dl>`; }
+
+  // 絞り込み
+  const counts = { all: F.length };
+  SEV.forEach(([s]) => (counts[s] = F.filter((f) => f.severity === s).length));
+  $("chips").innerHTML = [["all", "すべて"], ...SEV].map(([s, label]) =>
+    `<button class="chip" type="button" data-filter="${s}" ${counts[s] ? "" : "disabled"}>` +
+    (s === "all" ? "" : `<i class="dot ${s}"></i>`) + `${label} <span class="count">${counts[s]}</span></button>`).join("");
+
+  function apply() {
+    document.querySelectorAll("[data-filter]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === state.filter)));
+    $("unseen").setAttribute("aria-pressed", String(state.unseenOnly));
+    F.forEach((f) => {
+      const show = (state.filter === "all" || f.severity === state.filter) && !(state.unseenOnly && state.seen[f.n]);
+      const card = $("f" + f.n), ix = document.querySelector(`.ix[data-n="${f.n}"]`);
+      card.hidden = !show; ix.hidden = !show;
+      card.classList.toggle("seen", !!state.seen[f.n]); ix.classList.toggle("seen", !!state.seen[f.n]);
+      card.classList.toggle("off", !isPosted(f.n)); ix.classList.toggle("off", !isPosted(f.n));
+      $("post-" + f.n).checked = isPosted(f.n);
+      $("seen-" + f.n).checked = !!state.seen[f.n];
+    });
+    const seen = F.filter((f) => state.seen[f.n]).length;
+    const posted = F.filter((f) => isPosted(f.n)).length;
+    $("status").innerHTML = `確認 <b>${seen}</b>/${F.length} · 投稿 <b>${posted}</b>/${F.length}`;
+    $("copy-order").disabled = posted === 0;
+  }
+  function order() {
+    const ns = F.filter((f) => isPosted(f.n)).map((f) => f.n);
+    const who = D.pr ? `PR #${D.pr} の` : "";
+    return ns.length === F.length ? `${who}指摘を全件 (${ns.length} 件) 投稿して` : `${who}指摘 ${ns.join(", ")} を投稿して`;
+  }
+
+  let toastTimer;
+  function toast(msg) {
+    $("toast").textContent = msg; $("toast").hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => ($("toast").hidden = true), 1800);
+  }
+  function copy(text, fallback) {
+    const done = () => toast("コピーしました");
+    const fail = () => { fallback(); toast("選択された文をコピーしてください"); };
+    try { navigator.clipboard.writeText(text).then(done, fail); } catch (e) { fail(); }
+  }
+
+  document.addEventListener("click", (ev) => {
+    const t = ev.target.closest("button");
+    if (!t) return;
+    if (t.dataset.filter) { state.filter = t.dataset.filter; save(); apply(); }
+    else if (t.id === "unseen") { state.unseenOnly = !state.unseenOnly; save(); apply(); }
+    else if (t.id === "copy-order") {
+      const text = order();
+      copy(text, () => { const el = $("copy-fallback"); el.value = text; el.hidden = false; el.select(); });
+    } else if (t.dataset.copy) {
+      const f = F.find((x) => String(x.n) === t.dataset.copy);
+      copy(f.body, () => { const pre = t.closest("details").querySelector("pre.raw"); getSelection().selectAllChildren(pre); });
+    }
+  });
+  document.addEventListener("change", (ev) => {
+    const t = ev.target;
+    if (!t.dataset || !t.dataset.kind) return;
+    if (t.dataset.kind === "post") state.post[t.dataset.n] = t.checked;
+    else state.seen[t.dataset.n] = t.checked;
+    save(); apply();
+  });
+
+  const setBar = () => document.documentElement.style.setProperty("--bar-h", $("bar").offsetHeight + "px");
+  setBar(); addEventListener("resize", setBar);
+  apply();
+})();
+</script>

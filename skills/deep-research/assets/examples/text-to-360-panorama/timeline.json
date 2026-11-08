@@ -1,0 +1,327 @@
+{
+ "reference_date": "2026-10-05",
+ "lanes": [
+  {
+   "id": "mv",
+   "name": "多視点・キューブ",
+   "sub": "透視の複数面を同時に生成"
+  },
+  {
+   "id": "ar",
+   "name": "自己回帰・VQ",
+   "sub": "トークンを順に生成"
+  },
+  {
+   "id": "unet",
+   "name": "U-Net 拡散の微調整",
+   "sub": "SD 系を ERP で学習"
+  },
+  {
+   "id": "dit",
+   "name": "DiT の微調整",
+   "sub": "LoRA で ERP を学習"
+  },
+  {
+   "id": "sph",
+   "name": "DiT + 条件・機構",
+   "sub": "位置符号・物体条件などを追加"
+  },
+  {
+   "id": "free",
+   "name": "学習不要",
+   "sub": "既存モデルの推論を変える"
+  }
+ ],
+ "nodes": [
+  {
+   "label": "MVDiffusion",
+   "date": "2023-07-03",
+   "lane": "mv",
+   "weights": "yes",
+   "milestone": true
+  },
+  {
+   "label": "DiffPano",
+   "date": "2024-10-31",
+   "lane": "mv",
+   "weights": "no"
+  },
+  {
+   "label": "CubeDiff",
+   "date": "2025-01-28",
+   "lane": "mv",
+   "weights": "no"
+  },
+  {
+   "label": "TanDiT",
+   "date": "2025-06-26",
+   "lane": "mv",
+   "weights": "no"
+  },
+  {
+   "label": "JoPano",
+   "date": "2025-12-07",
+   "lane": "mv",
+   "weights": "no"
+  },
+  {
+   "label": "Text2Light",
+   "date": "2022-09-20",
+   "lane": "ar",
+   "weights": "yes",
+   "milestone": true
+  },
+  {
+   "label": "HORIZON",
+   "date": "2022-10-10",
+   "lane": "ar",
+   "weights": "no"
+  },
+  {
+   "label": "PAR",
+   "date": "2025-05-22",
+   "lane": "ar",
+   "weights": "yes",
+   "milestone": true,
+   "emphasis": true
+  },
+  {
+   "label": "360 Diffusion SD1.5",
+   "date": "2023-03-30",
+   "lane": "unet",
+   "weights": "yes",
+   "kind": "oss"
+  },
+  {
+   "label": "360Redmond",
+   "date": "2023-07-28",
+   "lane": "unet",
+   "weights": "yes",
+   "kind": "oss"
+  },
+  {
+   "label": "Ctrl-Room",
+   "date": "2023-10-05",
+   "lane": "unet",
+   "weights": "yes"
+  },
+  {
+   "label": "StitchDiffusion",
+   "date": "2023-10-28",
+   "lane": "unet",
+   "weights": "yes"
+  },
+  {
+   "label": "LDM3D-VR",
+   "date": "2023-11-06",
+   "lane": "unet",
+   "weights": "yes"
+  },
+  {
+   "label": "Diffusion360",
+   "date": "2023-11-22",
+   "lane": "unet",
+   "weights": "yes",
+   "milestone": true
+  },
+  {
+   "label": "PanFusion",
+   "date": "2024-04-11",
+   "lane": "unet",
+   "weights": "yes",
+   "milestone": true
+  },
+  {
+   "label": "EdgeRelight360",
+   "date": "2024-04-15",
+   "lane": "unet",
+   "weights": "no"
+  },
+  {
+   "label": "SMGD",
+   "date": "2025-02-27",
+   "lane": "unet",
+   "weights": "yes",
+   "milestone": true
+  },
+  {
+   "label": "UniPano",
+   "date": "2025-05-28",
+   "lane": "unet",
+   "weights": "no"
+  },
+  {
+   "label": "SDXL 360 Diffusion",
+   "date": "2025-08-23",
+   "lane": "unet",
+   "weights": "yes",
+   "kind": "oss"
+  },
+  {
+   "label": "FLUX.1 LoRA 群",
+   "date": "2024-08-14",
+   "lane": "dit",
+   "weights": "yes",
+   "kind": "oss"
+  },
+  {
+   "label": "LayerPano3D",
+   "date": "2024-08-23",
+   "lane": "dit",
+   "weights": "yes"
+  },
+  {
+   "label": "WorldGen",
+   "date": "2025-04-17",
+   "lane": "dit",
+   "weights": "yes",
+   "kind": "oss"
+  },
+  {
+   "label": "HunyuanWorld 1.0",
+   "date": "2025-07-29",
+   "lane": "dit",
+   "weights": "yes"
+  },
+  {
+   "label": "Matrix-3D",
+   "date": "2025-08-11",
+   "lane": "dit",
+   "weights": "yes"
+  },
+  {
+   "label": "CedarC 360",
+   "date": "2025-09-28",
+   "lane": "dit",
+   "weights": "yes",
+   "kind": "oss"
+  },
+  {
+   "label": "DiT360",
+   "date": "2025-10-13",
+   "lane": "dit",
+   "weights": "yes"
+  },
+  {
+   "label": "OmniX",
+   "date": "2025-10-30",
+   "lane": "dit",
+   "weights": "yes"
+  },
+  {
+   "label": "Qwen 360 Diffusion",
+   "date": "2025-12-10",
+   "lane": "dit",
+   "weights": "yes",
+   "kind": "oss",
+   "emphasis": true
+  },
+  {
+   "label": "360VIEW-REDMOND",
+   "date": "2026-02-19",
+   "lane": "dit",
+   "weights": "yes",
+   "kind": "oss"
+  },
+  {
+   "label": "klein-9B LoRA 群",
+   "date": "2026-02-19",
+   "lane": "dit",
+   "weights": "yes",
+   "kind": "oss"
+  },
+  {
+   "label": "Krea2-360 LoRA",
+   "date": "2026-08-25",
+   "lane": "dit",
+   "weights": "yes",
+   "kind": "oss"
+  },
+  {
+   "label": "Omni²",
+   "date": "2025-04-15",
+   "lane": "sph",
+   "weights": "no"
+  },
+  {
+   "label": "LatentHDR",
+   "date": "2026-05-11",
+   "lane": "sph",
+   "weights": "no"
+  },
+  {
+   "label": "SHERPA",
+   "date": "2026-06-10",
+   "lane": "sph",
+   "weights": "no"
+  },
+  {
+   "label": "Canvas360",
+   "date": "2026-07-09",
+   "lane": "sph",
+   "weights": "no"
+  },
+  {
+   "label": "PanoCtrl",
+   "date": "2026-08-21",
+   "lane": "sph",
+   "weights": "no"
+  },
+  {
+   "label": "PanoFree",
+   "date": "2024-08-04",
+   "lane": "free",
+   "weights": "no"
+  },
+  {
+   "label": "StochSync",
+   "date": "2025-01-26",
+   "lane": "free",
+   "weights": "yes"
+  },
+  {
+   "label": "SphereDiff",
+   "date": "2025-04-19",
+   "lane": "free",
+   "weights": "yes"
+  },
+  {
+   "label": "SpheRoPE",
+   "date": "2026-06-30",
+   "lane": "free",
+   "weights": "yes"
+  },
+  {
+   "label": "LF-MultiDiffusion",
+   "date": "2026-09-02",
+   "lane": "free",
+   "weights": "no"
+  }
+ ],
+ "edges": [
+  {
+   "from": "MVDiffusion",
+   "to": "PanFusion",
+   "label": "同じデータ・学習手順"
+  },
+  {
+   "from": "PanFusion",
+   "to": "PAR",
+   "label": "同じ分割で評価"
+  },
+  {
+   "from": "PanFusion",
+   "to": "DiT360",
+   "label": "同じデータ構成"
+  }
+ ],
+ "aria_label": "2022年から2026年までのテキスト→360°パノラマ生成の論文とモデルを、列に発表時期、行に6つの系統をとって箱で並べた系統図。2023〜24年は Stable Diffusion の微調整が中心で、2024年後半からは FLUX などの DiT を LoRA で微調整する系統に集中し、2025年後半以降は論文のないコミュニティ LoRA がその系統の大半を占める。",
+ "caption": "論文と、論文のない公開モデル(右上の印がひし形)の発表時期と系統。時期は arXiv v1 の日付で、arXiv のない SMGD と論文のないモデルは GitHub / Hugging Face のリポジトリ作成日を使った。同じ作者がベースだけ変えて出した LoRA(360VIEW-REDMOND、CedarC 360)と、FLUX.1 [dev] 系・FLUX.2 [klein] 9B 系のコミュニティ LoRA はそれぞれ1つの箱にまとめた(360VIEW-REDMOND の klein 9B 版は後者に含めた)。MVDiffusion は上下の視野を含まないため候補から外したが、PanFusion の前提になった手法として載せた。矢印にしていない関係: UniPano は PanFusion の学習手順に従い、SpheRoPE は SphereDiff の評価手順に従い、SHERPA は DiT360 が整備した Matterport3D の分割で評価した⟦unipano,spherope,sherpa⟧。太枠は、本調査で読んだ14本の比較表(PanFusion・DiffPano・StochSync・CubeDiff・SphereDiff・PAR・UniPano・TanDiT・DiT360・JoPano・SHERPA・SpheRoPE・Canvas360・LF-MultiDiffusion)のうち4本以上で基準に使われた手法。推奨の Qwen 360 Diffusion(強調色の箱)は「DiT の微調整」、PAR は「自己回帰・VQ」に属する。",
+ "legend": {
+  "filled": "重みあり(学習不要の手法はコード公開)",
+  "open": "重み・コードなし",
+  "emphasis": "推奨候補(冒頭のカード)",
+  "oss": "論文のないモデル・LoRA",
+  "milestone": "後続4本以上の比較表で基準に使われた手法"
+ }
+}

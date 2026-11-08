@@ -1,0 +1,32 @@
+{
+ "title": "最良の手法はいずれも商用で使えず、使えるものでは PAR が各表の最上位",
+ "candidates": [
+  {
+   "name": "PAR",
+   "verdict": "ok",
+   "emphasis": true
+  },
+  {
+   "name": "Diffusion360",
+   "verdict": "cond"
+  }
+ ],
+ "tables": [
+  {
+   "bars": "bars_a.json",
+   "protocol": "Matterport3D 検証集合",
+   "measured_by": "DiT360 の著者が9手法を実行"
+  },
+  {
+   "bars": "bars_b.json",
+   "protocol": "Matterport3D テスト集合",
+   "measured_by": "SHERPA の著者が8手法を実行"
+  },
+  {
+   "bars": "bars_c.json",
+   "protocol": "ODI-SR(屋内外1,200枚)",
+   "measured_by": "SpheRoPE の著者が10条件を実行"
+  }
+ ],
+ "note": "帯は表の中の順位(左が1位)。最良の欄の記号は商用判定で、— は実装が公開されていないもの。第一候補の Qwen 360 Diffusion を含むコミュニティ LoRA は、どの表にも含まれない(§7)。表の名前を押すと各表の図に移る。"
+}

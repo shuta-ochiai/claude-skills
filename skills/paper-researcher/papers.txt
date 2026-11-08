@@ -1,0 +1,45 @@
+# 論文URLリスト
+#
+# 形式:
+#   - 1行に1つのURL（または ローカルPDFパス）
+#   - 行頭が「#」の行はコメント（無視される）
+#   - 処理済みのURLは、スキルが行頭に「# DONE <日付> <Notion URL>」を追記する
+#
+# 例:
+#   https://arxiv.org/pdf/2401.12345.pdf
+#   /Users/shu/Downloads/some_paper.pdf
+#   # DONE 2026-05-10 https://www.notion.so/xxxxxxx
+#   https://example.com/another_paper.pdf
+#
+# このファイルにURLを追記してから paper-researcher スキルを呼び出すと、
+# 未処理（DONEマークなし）のURLを上から順に1本ずつ処理する。
+
+# DONE 2026-05-10 https://www.notion.so/35c57d063444812f985ed7f9e6b23227
+https://instruct-gs2gs.github.io/data/Instruct-GS2GS_2024.pdf
+# DONE 2026-05-10 https://www.notion.so/35c57d063444815f9c94dfee2dc88379
+https://arxiv.org/pdf/2403.08733
+# DONE 2026-05-10 https://www.notion.so/35c57d063444810294edd0cc1785eff5
+https://arxiv.org/pdf/2311.14521
+# DONE 2026-05-10 https://www.notion.so/35c57d06344481f99366e2b16b02370e
+https://arxiv.org/pdf/2509.26055
+# DONE 2026-05-10 https://www.notion.so/35c57d0634448192a0e7e05e78fde525
+https://arxiv.org/pdf/2412.11520
+# DONE 2026-05-10 https://www.notion.so/35c57d06344481d9be40e15557d46439
+https://arxiv.org/pdf/2403.05154
+# DONE 2026-05-10 https://www.notion.so/35c57d0634448153b9ddc5805ea7f7a9
+https://arxiv.org/pdf/2312.00732
+# DONE 2026-05-10 https://www.notion.so/35c57d0634448168857cf2fa3e03ae7c
+https://arxiv.org/pdf/2603.03143
+# DONE 2026-05-10 https://www.notion.so/35c57d06344481fba40ee257fa2bae7e
+https://arxiv.org/pdf/2507.07136
+# DONE 2026-05-10 https://www.notion.so/35c57d0634448119a11ccb0540a232b1
+https://arxiv.org/pdf/2602.11638
+# DONE 2026-05-10 https://www.notion.so/35c57d06344481839d68f30249f6b7de
+https://arxiv.org/pdf/2604.20038
+# DONE 2026-05-10 https://www.notion.so/35c57d063444817ea308c3c23d591f99
+https://arxiv.org/pdf/2604.19571
+# DONE 2026-05-10 https://www.notion.so/35c57d06344481b69ff5dfe10d8cd895
+https://arxiv.org/pdf/2601.07963
+# DONE 2026-05-10 https://www.notion.so/35c57d063444813b9241f1995791d670
+https://arxiv.org/pdf/2604.19202
+https://arxiv.org/pdf/2603.17841

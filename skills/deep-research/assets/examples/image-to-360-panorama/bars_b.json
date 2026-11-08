@@ -1,0 +1,77 @@
+{
+ "panels": [
+  {
+   "title": "FID — 屋内 5K",
+   "metric": "FID",
+   "lower_is_better": true,
+   "digits": 2,
+   "rows": [
+    {
+     "label": "HunyuanWorld 1.0",
+     "value": 29.23
+    },
+    {
+     "label": "WorldGen",
+     "value": 27.43
+    },
+    {
+     "label": "DiT360",
+     "value": 38.43
+    },
+    {
+     "label": "Gimbal360",
+     "value": 15.92
+    }
+   ]
+  },
+  {
+   "title": "FID — 屋外 5K",
+   "metric": "FID",
+   "lower_is_better": true,
+   "digits": 2,
+   "rows": [
+    {
+     "label": "HunyuanWorld 1.0",
+     "value": 41.37
+    },
+    {
+     "label": "WorldGen",
+     "value": 39.78
+    },
+    {
+     "label": "DiT360",
+     "value": 55.17
+    },
+    {
+     "label": "Gimbal360",
+     "value": 23.78
+    }
+   ]
+  },
+  {
+   "title": "DS(継ぎ目の不連続)— 屋内",
+   "metric": "DS",
+   "lower_is_better": true,
+   "digits": 2,
+   "rows": [
+    {
+     "label": "HunyuanWorld 1.0",
+     "value": 0.92
+    },
+    {
+     "label": "WorldGen",
+     "value": 1.32
+    },
+    {
+     "label": "DiT360",
+     "value": 3.76
+    },
+    {
+     "label": "Gimbal360",
+     "value": 0.49
+    }
+   ]
+  }
+ ],
+ "caption": "表Bの主指標。比較対象は Gimbal360 の著者が実行した値。"
+}

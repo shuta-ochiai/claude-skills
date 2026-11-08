@@ -1,0 +1,251 @@
+{
+ "reference_date": "2026-10-05",
+ "lanes": [
+  {
+   "id": "gan",
+   "name": "GAN・VQ 系",
+   "sub": "非拡散(GAN / VQ+Transformer)"
+  },
+  {
+   "id": "ar",
+   "name": "自己回帰型",
+   "sub": "逐次外挿・masked AR"
+  },
+  {
+   "id": "diff",
+   "name": "拡散(ERP・多視点)",
+   "sub": "マスク付きERP・多視点"
+  },
+  {
+   "id": "cube",
+   "name": "キューブマップ",
+   "sub": "方式B: 正面に入力"
+  },
+  {
+   "id": "tok",
+   "name": "トークン連結",
+   "sub": "方式C: カメラ情報不要"
+  },
+  {
+   "id": "dit",
+   "name": "大規模DiT・ERP補完",
+   "sub": "方式A: 投影 + inpainting"
+  }
+ ],
+ "nodes": [
+  {
+   "label": "OmniDreamer",
+   "date": "2022-03-28",
+   "lane": "gan",
+   "weights": "yes",
+   "milestone": true
+  },
+  {
+   "label": "ImmerseGAN",
+   "date": "2022-04-15",
+   "lane": "gan",
+   "weights": "no"
+  },
+  {
+   "label": "Dream360",
+   "date": "2024-01-19",
+   "lane": "gan",
+   "weights": "no"
+  },
+  {
+   "label": "AOG-Net",
+   "date": "2023-09-07",
+   "lane": "ar",
+   "weights": "no"
+  },
+  {
+   "label": "PAR",
+   "date": "2025-05-22",
+   "lane": "ar",
+   "weights": "yes"
+  },
+  {
+   "label": "MVDiffusion",
+   "date": "2023-07-03",
+   "lane": "diff",
+   "weights": "yes",
+   "milestone": true
+  },
+  {
+   "label": "PanoDiffusion",
+   "date": "2023-07-06",
+   "lane": "diff",
+   "weights": "yes",
+   "milestone": true
+  },
+  {
+   "label": "PanoDiff",
+   "date": "2023-08-28",
+   "lane": "diff",
+   "weights": "yes"
+  },
+  {
+   "label": "Diffusion360",
+   "date": "2023-11-22",
+   "lane": "diff",
+   "weights": "yes",
+   "milestone": true
+  },
+  {
+   "label": "CamFreeDiff",
+   "date": "2024-07-09",
+   "lane": "diff",
+   "weights": "no"
+  },
+  {
+   "label": "PanoDecouple",
+   "date": "2025-03-24",
+   "lane": "diff",
+   "weights": "no"
+  },
+  {
+   "label": "SpND",
+   "date": "2025-05-27",
+   "lane": "diff",
+   "weights": "yes"
+  },
+  {
+   "label": "CubeDiff",
+   "date": "2025-01-28",
+   "lane": "cube",
+   "weights": "no",
+   "milestone": true
+  },
+  {
+   "label": "DreamCube",
+   "date": "2025-06-20",
+   "lane": "cube",
+   "weights": "yes"
+  },
+  {
+   "label": "JoPano",
+   "date": "2025-12-07",
+   "lane": "cube",
+   "weights": "no"
+  },
+  {
+   "label": "360Anything",
+   "date": "2026-01-22",
+   "lane": "tok",
+   "weights": "no"
+  },
+  {
+   "label": "HY-Pano 2.0",
+   "date": "2026-04-15",
+   "lane": "tok",
+   "weights": "yes"
+  },
+  {
+   "label": "GenEx",
+   "date": "2024-12-12",
+   "lane": "dit",
+   "weights": "yes"
+  },
+  {
+   "label": "WorldGen",
+   "date": "2025-04-17",
+   "lane": "dit",
+   "weights": "yes",
+   "kind": "oss"
+  },
+  {
+   "label": "HunyuanWorld 1.0",
+   "date": "2025-07-29",
+   "lane": "dit",
+   "weights": "yes",
+   "milestone": true
+  },
+  {
+   "label": "Matrix-3D",
+   "date": "2025-08-11",
+   "lane": "dit",
+   "weights": "yes"
+  },
+  {
+   "label": "DiT360",
+   "date": "2025-10-13",
+   "lane": "dit",
+   "weights": "yes"
+  },
+  {
+   "label": "OmniX",
+   "date": "2025-10-30",
+   "lane": "dit",
+   "weights": "yes"
+  },
+  {
+   "label": "Gimbal360",
+   "date": "2026-03-24",
+   "lane": "dit",
+   "weights": "yes"
+  },
+  {
+   "label": "Canvas360",
+   "date": "2026-07-09",
+   "lane": "dit",
+   "weights": "no",
+   "slot": "a2",
+   "anchor": "start"
+  },
+  {
+   "label": "OpenCubeDiff",
+   "date": "2025-09-28",
+   "lane": "cube",
+   "weights": "yes",
+   "kind": "oss"
+  },
+  {
+   "label": "FLUX.2-klein LoRA",
+   "date": "2026-03-01",
+   "lane": "dit",
+   "weights": "yes",
+   "kind": "oss"
+  },
+  {
+   "label": "QWEN-EDIT_360",
+   "date": "2026-05-04",
+   "lane": "tok",
+   "weights": "yes",
+   "kind": "oss"
+  },
+  {
+   "label": "Krea2-360 LoRA",
+   "date": "2026-08-25",
+   "lane": "dit",
+   "weights": "yes",
+   "kind": "oss"
+  },
+  {
+   "label": "qwen-image-2.1 LoRA",
+   "date": "2026-10-01",
+   "lane": "tok",
+   "weights": "yes",
+   "kind": "oss"
+  }
+ ],
+ "edges": [
+  {
+   "from": "CubeDiff",
+   "to": "360Anything",
+   "label": "同じ学習データで比較"
+  },
+  {
+   "from": "HunyuanWorld 1.0",
+   "to": "HY-Pano 2.0",
+   "label": "後継(投影を廃止)"
+  }
+ ],
+ "aria_label": "2022年から2026年までの画像→360°パノラマ生成の主要論文を、列に発表時期、行に6つの系統をとって箱で並べた系統図。2023年は拡散(ERP・多視点)、2025年以降は大規模DiT上のERP補完に集中し、2026年にトークン連結の系統が現れた。2026年には論文のないコミュニティLoRAが両系統に続いた。",
+ "caption": "主要論文と、論文のない公開モデルの発表時期と系統。時期は arXiv v1 の日付で、arXiv のない SpND と WorldGen は GitHub、論文のないモデル・LoRA(ひし形)は Hugging Face / GitHub のリポジトリ作成日を使った。FLUX.2-klein LoRA は同じ作者・同じ学習データの4B版と9B版を1つの箱にまとめ、OpenCubeDiff は CubeDiff の非公式再実装である。推奨の FLUX.2-klein LoRA(4B版)は方式A、QWEN-EDIT_360 は方式Cに属する。太枠は、OmniX・360Anything・CubeDiff・CamFreeDiff・HunyuanWorld 1.0・DiT360・Gimbal360・HY-World 2.0 の比較表のうち3本以上で基準に使われた手法。Matrix-3D の画像→パノラマ段は WorldGen をそのまま使っている⟦matrix3d⟧。方式A〜Cは下の図を参照。",
+ "legend": {
+  "filled": "重みあり(公式・著者配布。申請制を含む)",
+  "open": "重みなし",
+  "oss": "論文のないモデル・LoRA",
+  "milestone": "後続3本以上の比較表で基準に使われた手法"
+ }
+}

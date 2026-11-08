@@ -1,0 +1,108 @@
+{
+ "title": "品質上位の手法は、それぞれ別の条件で候補から外れる",
+ "key_label": "表A〜Cで上位の手法(数値は表Aの FID)",
+ "emphasis_label": "推奨候補(冒頭のカード)",
+ "stages": [
+  {
+   "label": "調査した手法・モデル",
+   "count": 30
+  },
+  {
+   "label": "重みが公開されている",
+   "count": 21,
+   "dropped": [
+    {
+     "name": "360Anything",
+     "note": "表A 8.0",
+     "key": true
+    },
+    {
+     "name": "CubeDiff",
+     "note": "表A 9.5",
+     "key": true
+    },
+    "CamFreeDiff",
+    "PanoDecouple",
+    "JoPano",
+    "Canvas360",
+    "ImmerseGAN",
+    "Dream360",
+    "AOG-Net"
+   ]
+  },
+  {
+   "label": "非商用の層を含まない",
+   "count": 12,
+   "drop_note": "外れた9件のうち6件はベースモデルが FLUX.1 [dev] 系",
+   "dropped": [
+    {
+     "name": "OmniX",
+     "note": "表A 7.4",
+     "key": true
+    },
+    {
+     "name": "Gimbal360",
+     "note": "表B 最良",
+     "key": true
+    },
+    "HunyuanWorld 1.0",
+    "WorldGen",
+    "DiT360",
+    "GenEx",
+    "FLUX.2-klein-9B LoRA",
+    "qwen-image-2.1 LoRA",
+    "PanoDiffusion"
+   ]
+  },
+  {
+   "label": "全層にライセンス表記がある",
+   "count": 6,
+   "dropped": [
+    "OpenCubeDiff",
+    "SpND",
+    "MVDiffusion",
+    "DreamCube",
+    "PanoDiff",
+    "OmniDreamer"
+   ]
+  },
+  {
+   "label": "出力を他のAIの学習に使える",
+   "count": 5,
+   "dropped": [
+    {
+     "name": "HY-Pano 2.0",
+     "note": "表C 最良",
+     "key": true
+    }
+   ]
+  }
+ ],
+ "result": [
+  {
+   "name": "FLUX.2-klein-4B LoRA",
+   "note": "定量評価なし",
+   "emphasis": true
+  },
+  {
+   "name": "QWEN-EDIT_360",
+   "note": "定量評価なし",
+   "emphasis": true
+  },
+  {
+   "name": "PAR",
+   "note": "共通評価なし"
+  },
+  {
+   "name": "Krea2-360 LoRA",
+   "note": "条件付き"
+  },
+  {
+   "name": "Diffusion360",
+   "note": "条件付き・表A 33.1"
+  }
+ ],
+ "note": "残る5件で共通の評価を持つのは Diffusion360 だけで、表Aの最良値(7.4)から大きく離れている。品質は自社の入力で確かめる必要がある(§6)。",
+ "aria_label": "調査した30件から、重みの公開で21件、非商用の層を含まないもので12件、全層にライセンス表記があるもので6件、出力を他のAIの学習に使えるもので5件に絞られる。品質上位の360AnythingとCubeDiffは重み非公開、OmniXとGimbal360は非商用、HY-Pano 2.0は出力の学習利用の禁止で外れる。",
+ "caption": "条件は上から順に課し、各手法は最初に満たさなかった条件の行で数えた。「ほかN件」の名前はポインタを重ねると出る(全件の判定は §5 の表)。対象は §4 の論文25本と論文のないモデル6件(コミュニティLoRA、OpenCubeDiff)で、Matrix-3D は WorldGen と同じ重みのため1件として数えた。各層の判定と根拠は §5、品質の数値は §6.1。"
+}

@@ -1,0 +1,597 @@
+{
+ "groups": [
+  {
+   "title": "商用可・条件付き",
+   "rows": [
+    {
+     "name": "Qwen 360 Diffusion",
+     "emphasis": true,
+     "pick_label": "第一候補",
+     "weights": {
+      "text": "MIT",
+      "status": "ok"
+     },
+     "base": {
+      "text": "Qwen-Image / -2512: Apache-2.0",
+      "status": "ok"
+     },
+     "verdict": "ok",
+     "outputs": {
+      "text": "規定なし(MIT / Apache-2.0)",
+      "status": "ok"
+     },
+     "data": "ERP 約3.2万枚(出所の記載なし)、Pexels 6.4万枚(正則化)",
+     "maint": "HF 2026-07-10 更新",
+     "refs": "⟦qwen360,qwenimage⟧"
+    },
+    {
+     "name": "PAR",
+     "emphasis": true,
+     "pick_label": "第二候補",
+     "code": {
+      "text": "Apache-2.0",
+      "status": "ok"
+     },
+     "weights": {
+      "text": "MIT",
+      "status": "ok"
+     },
+     "base": {
+      "text": "NOVA: Apache-2.0",
+      "status": "ok"
+     },
+     "verdict": "ok",
+     "outputs": {
+      "text": "規定なし(Apache-2.0 / MIT)",
+      "status": "ok"
+     },
+     "data": "Matterport3D",
+     "maint": "2025-11-16 push",
+     "refs": "⟦par_gh,nova_hf⟧"
+    },
+    {
+     "name": "360VIEW-REDMOND(Qwen-Image-2512 版 / Z-Image-Turbo 版)",
+     "weights": {
+      "text": "Apache-2.0",
+      "status": "ok"
+     },
+     "base": {
+      "text": "Qwen-Image-2512 / Z-Image-Turbo: Apache-2.0",
+      "status": "ok"
+     },
+     "verdict": "ok",
+     "outputs": {
+      "text": "規定なし(Apache-2.0)",
+      "status": "ok"
+     },
+     "data": "記載なし",
+     "maint": "HF 2026-07-20 更新",
+     "refs": "⟦redmond_view,zimage⟧"
+    },
+    {
+     "name": "CedarC 360(Z-Image-Turbo 版 / Qwen-Image 版)",
+     "weights": {
+      "text": "Apache-2.0",
+      "status": "ok"
+     },
+     "base": {
+      "text": "Z-Image-Turbo / Qwen-Image: Apache-2.0",
+      "status": "ok"
+     },
+     "verdict": "ok",
+     "outputs": {
+      "text": "規定なし(Apache-2.0)",
+      "status": "ok"
+     },
+     "data": "記載なし",
+     "maint": "HF 2025-12-14 更新",
+     "refs": "⟦cedarc,zimage⟧"
+    },
+    {
+     "name": "Krea2-360 ERP LoRA(t2i)",
+     "weights": {
+      "text": "MIT",
+      "status": "ok"
+     },
+     "base": {
+      "text": "Krea 2 Community(年商100万USD未満)",
+      "status": "cond"
+     },
+     "verdict": "cond",
+     "outputs": {
+      "text": "規定なし(License・AUP)",
+      "status": "ok"
+     },
+     "data": "記載なし",
+     "maint": "HF 2026-08-25 公開",
+     "refs": "⟦krea2lora,krea2_lic,krea2_aup⟧"
+    },
+    {
+     "name": "Diffusion360(sd-base)",
+     "code": {
+      "text": "Apache-2.0",
+      "status": "ok"
+     },
+     "weights": {
+      "text": "Apache-2.0",
+      "status": "ok"
+     },
+     "base": {
+      "text": [
+       "SD2.1-base: OpenRAIL++",
+       "超解像: SD1.5 OpenRAIL-M"
+      ],
+      "status": [
+       "cond",
+       "cond"
+      ]
+     },
+     "verdict": "cond",
+     "outputs": {
+      "text": "可。類似モデルは派生物扱い",
+      "status": "cond"
+     },
+     "data": "SUN360",
+     "maint": "2024-05-20 push",
+     "refs": "⟦d360_gh,d360,sd2_lic⟧"
+    },
+    {
+     "name": "StochSync(学習不要)",
+     "code": {
+      "text": "MIT",
+      "status": "ok"
+     },
+     "base": {
+      "text": "SD2.1-base: OpenRAIL++",
+      "status": "cond"
+     },
+     "verdict": "cond",
+     "outputs": {
+      "text": "可。類似モデルは派生物扱い",
+      "status": "cond"
+     },
+     "data": "なし(学習不要)",
+     "maint": "2025-06-24 push",
+     "refs": "⟦stochsync_gh,sd2_lic⟧"
+    },
+    {
+     "name": "LDM3D-pano(LDM3D-VR)",
+     "code": {
+      "text": "diffusers: Apache-2.0",
+      "status": "ok"
+     },
+     "weights": {
+      "text": "OpenRAIL-M",
+      "status": "cond"
+     },
+     "base": {
+      "text": "LDM3D-4c: OpenRAIL-M",
+      "status": "cond"
+     },
+     "verdict": "cond",
+     "outputs": {
+      "text": "可。類似モデルは派生物扱い",
+      "status": "cond"
+     },
+     "data": "Poly Haven 585枚、ihdri 57枚",
+     "maint": "HF 2024-03-11 更新",
+     "refs": "⟦ldm3d_hf,openrail_m⟧"
+    },
+    {
+     "name": "360Redmond(SDXL)",
+     "weights": {
+      "text": "BigScience OpenRAIL-M",
+      "status": "cond"
+     },
+     "base": {
+      "text": "SDXL: OpenRAIL++-M",
+      "status": "cond"
+     },
+     "verdict": "cond",
+     "outputs": {
+      "text": "可。類似モデルは派生物扱い",
+      "status": "cond"
+     },
+     "data": "記載なし",
+     "maint": "HF 2026-07-20 更新",
+     "refs": "⟦redmond360,sdxl_lic⟧"
+    },
+    {
+     "name": "360 Diffusion LoRA(SD1.5)",
+     "weights": {
+      "text": "OpenRAIL-M",
+      "status": "cond"
+     },
+     "base": {
+      "text": "SD1.5: OpenRAIL-M",
+      "status": "cond"
+     },
+     "verdict": "cond",
+     "outputs": {
+      "text": "可。類似モデルは派生物扱い",
+      "status": "cond"
+     },
+     "data": "ERP 2,104枚(出所の記載なし)",
+     "maint": "HF 2025-08-24 更新",
+     "refs": "⟦sd15lora,openrail_m⟧"
+    }
+   ]
+  },
+  {
+   "title": "不明(ライセンス表記のない層がある)",
+   "rows": [
+    {
+     "name": "PanFusion",
+     "code": {
+      "text": "MIT",
+      "status": "ok"
+     },
+     "weights": {
+      "text": "表記なし(SharePoint)",
+      "status": "unk"
+     },
+     "base": {
+      "text": "SD2-base: OpenRAIL++",
+      "status": "cond"
+     },
+     "verdict": "unk",
+     "outputs": {
+      "text": "重みの表記なし",
+      "status": "unk"
+     },
+     "data": "Matterport3D",
+     "maint": "2025-12-06 push",
+     "refs": "⟦panfusion_gh⟧"
+    },
+    {
+     "name": "SMGD",
+     "code": {
+      "text": "表記なし",
+      "status": "unk"
+     },
+     "weights": {
+      "text": "MIT",
+      "status": "ok"
+     },
+     "base": {
+      "text": "VQGAN(自前学習)",
+      "status": "na"
+     },
+     "verdict": "unk",
+     "outputs": {
+      "text": "コードの表記なし",
+      "status": "unk"
+     },
+     "data": "Matterport3D",
+     "maint": "2025-11-14 push",
+     "refs": "⟦smgd_gh⟧"
+    },
+    {
+     "name": "StitchDiffusion",
+     "code": {
+      "text": "表記なし(作者の所有と記載)",
+      "status": "unk"
+     },
+     "weights": {
+      "text": "表記なし(Google Drive)",
+      "status": "unk"
+     },
+     "base": {
+      "text": "SD(版は未確認)",
+      "status": "unk"
+     },
+     "verdict": "unk",
+     "outputs": {
+      "text": "表記なし",
+      "status": "unk"
+     },
+     "data": "記載なし",
+     "maint": "2024-12-23 push",
+     "refs": "⟦stitch_gh⟧"
+    },
+    {
+     "name": "SDXL 360 Diffusion",
+     "weights": {
+      "text": "表記なし(CITATION.cff に MIT)",
+      "status": "unk"
+     },
+     "base": {
+      "text": "SDXL: OpenRAIL++-M",
+      "status": "cond"
+     },
+     "verdict": "unk",
+     "outputs": {
+      "text": "重みの表記なし",
+      "status": "unk"
+     },
+     "data": "ERP 数万枚(出所の記載なし)",
+     "maint": "HF 2025-08-24 更新",
+     "refs": "⟦sdxl360,sdxl_lic⟧"
+    }
+   ]
+  },
+  {
+   "title": "商用不可",
+   "rows": [
+    {
+     "name": "DiT360",
+     "code": {
+      "text": "MIT",
+      "status": "ok"
+     },
+     "weights": {
+      "text": "MIT",
+      "status": "ok"
+     },
+     "base": {
+      "text": "FLUX.1 [dev]: 非商用",
+      "status": "ng"
+     },
+     "verdict": "ng",
+     "outputs": {
+      "text": "禁止規定あり(BFL)",
+      "status": "ng"
+     },
+     "data": "Matterport3D、Web の風景画像",
+     "maint": "2026-04-17 push",
+     "refs": "⟦dit360_hf,flux1dev_lic⟧"
+    },
+    {
+     "name": "OmniX(text_to_pano)",
+     "code": {
+      "text": "Apache-2.0",
+      "status": "ok"
+     },
+     "weights": {
+      "text": "Apache-2.0",
+      "status": "ok"
+     },
+     "base": {
+      "text": "FLUX.1 [dev]: 非商用",
+      "status": "ng"
+     },
+     "verdict": "ng",
+     "outputs": {
+      "text": "禁止規定あり(BFL)",
+      "status": "ng"
+     },
+     "data": "PanoX ほか",
+     "maint": "2026-09-29 push",
+     "refs": "⟦omnix_hf⟧"
+    },
+    {
+     "name": "HunyuanWorld 1.0(PanoDiT-Text)",
+     "code": {
+      "text": "Tencent HunyuanWorld-1.0 Community",
+      "status": "cond"
+     },
+     "weights": {
+      "text": "同左",
+      "status": "cond"
+     },
+     "base": {
+      "text": "FLUX.1 [dev]: 非商用",
+      "status": "ng"
+     },
+     "verdict": "ng",
+     "outputs": {
+      "text": [
+       "禁止(Tencent §5(b))",
+       "禁止規定あり(BFL)"
+      ],
+      "status": [
+       "ng",
+       "ng"
+      ]
+     },
+     "data": "購入データ、オープンデータ、UE合成",
+     "maint": "2026-04-15 push",
+     "refs": "⟦hyw1_gh,hyw1_lic⟧"
+    },
+    {
+     "name": "Matrix-3D(Text2PanoImage)",
+     "code": {
+      "text": "MIT",
+      "status": "ok"
+     },
+     "weights": {
+      "text": "MIT(HF は同意制)",
+      "status": "ok"
+     },
+     "base": {
+      "text": "FLUX.1 [dev]: 非商用",
+      "status": "ng"
+     },
+     "verdict": "ng",
+     "outputs": {
+      "text": "禁止規定あり(BFL)",
+      "status": "ng"
+     },
+     "data": "Matrix-Pano(UE5 合成)から1,000枚",
+     "maint": "2025-11-25 push",
+     "refs": "⟦matrix3d_gh,matrix3d⟧"
+    },
+    {
+     "name": "WorldGen(text2scene)",
+     "code": {
+      "text": "Apache-2.0",
+      "status": "ok"
+     },
+     "weights": {
+      "text": "Apache-2.0",
+      "status": "ok"
+     },
+     "base": {
+      "text": "FLUX.1 [dev]: 非商用",
+      "status": "ng"
+     },
+     "verdict": "ng",
+     "outputs": {
+      "text": "禁止規定あり(BFL)",
+      "status": "ng"
+     },
+     "data": "記載なし",
+     "maint": "2026-04-12 push",
+     "refs": "⟦worldgen_gh,worldgen_hf⟧"
+    },
+    {
+     "name": "LayerPano3D(パノラマ LoRA)",
+     "code": {
+      "text": "Apache-2.0",
+      "status": "ok"
+     },
+     "weights": {
+      "text": "FLUX.1 [dev] Non-Commercial",
+      "status": "ng"
+     },
+     "base": {
+      "text": "FLUX.1 [dev]: 非商用",
+      "status": "ng"
+     },
+     "verdict": "ng",
+     "outputs": {
+      "text": "禁止規定あり(BFL)",
+      "status": "ng"
+     },
+     "data": "Upright360",
+     "maint": "2025-07-24 push",
+     "refs": "⟦layerpano_gh,layerpano_hf⟧"
+    },
+    {
+     "name": "SphereDiff(学習不要)",
+     "code": {
+      "text": "表記なし",
+      "status": "unk"
+     },
+     "base": {
+      "text": "FLUX.1 [dev]: 非商用",
+      "status": "ng"
+     },
+     "verdict": "ng",
+     "outputs": {
+      "text": "禁止規定あり(BFL)",
+      "status": "ng"
+     },
+     "data": "なし(学習不要)",
+     "maint": "2026-02-09 push",
+     "refs": "⟦spherediff_gh⟧"
+    },
+    {
+     "name": "SpheRoPE(学習不要)",
+     "code": {
+      "text": "CC BY-NC 4.0",
+      "status": "ng"
+     },
+     "base": {
+      "text": "FLUX.1 / FLUX.2 [dev]: 非商用",
+      "status": "ng"
+     },
+     "verdict": "ng",
+     "outputs": {
+      "text": "非商用ライセンスの範囲外",
+      "status": "ng"
+     },
+     "data": "なし(学習不要)",
+     "maint": "2026-07-01 push",
+     "refs": "⟦spherope_gh⟧"
+    },
+    {
+     "name": "Text2Light",
+     "code": {
+      "text": "S-Lab License 1.0(非商用)",
+      "status": "ng"
+     },
+     "weights": {
+      "text": "同リポジトリから配布(Google Drive)",
+      "status": "ng"
+     },
+     "base": {
+      "text": "VQGAN(自前学習)",
+      "status": "na"
+     },
+     "verdict": "ng",
+     "outputs": {
+      "text": "非商用ライセンスの範囲外",
+      "status": "ng"
+     },
+     "data": "HDR360-UHD(4,393枚)",
+     "maint": "2023-05-05 push",
+     "refs": "⟦text2light_gh⟧"
+    },
+    {
+     "name": "Ctrl-Room",
+     "code": {
+      "text": "GPL-3.0",
+      "status": "cond"
+     },
+     "weights": {
+      "text": "CC-BY-NC-4.0",
+      "status": "ng"
+     },
+     "base": {
+      "text": "ControlNet SD1.5: OpenRAIL-M",
+      "status": "cond"
+     },
+     "verdict": "ng",
+     "outputs": {
+      "text": "非商用ライセンスの範囲外",
+      "status": "ng"
+     },
+     "data": "Structured3D",
+     "maint": "2025-09-26 push",
+     "refs": "⟦ctrlroom_gh⟧"
+    },
+    {
+     "name": "FLUX.1 [dev] 系のコミュニティ LoRA(7件)",
+     "weights": {
+      "text": [
+       "FLUX.1 [dev] Non-Commercial(3件)",
+       "表記なし(4件)"
+      ],
+      "status": [
+       "ng",
+       "unk"
+      ]
+     },
+     "base": {
+      "text": "FLUX.1 [dev]: 非商用",
+      "status": "ng"
+     },
+     "verdict": "ng",
+     "outputs": {
+      "text": "禁止規定あり(BFL)",
+      "status": "ng"
+     },
+     "data": "一部は Google Street View",
+     "maint": "HF 2024-08〜2025-08",
+     "refs": "⟦flux1_loras,flux1dev_lic⟧"
+    },
+    {
+     "name": "FLUX.2 [klein] 9B 系の LoRA(4件)",
+     "weights": {
+      "text": [
+       "Apache-2.0 表示(3件)",
+       "表記なし(1件)"
+      ],
+      "status": [
+       "ok",
+       "unk"
+      ]
+     },
+     "base": {
+      "text": "FLUX.2-klein-9B: 非商用",
+      "status": "ng"
+     },
+     "verdict": "ng",
+     "outputs": {
+      "text": "非商用ライセンスの範囲外",
+      "status": "ng"
+     },
+     "data": "記載なし",
+     "maint": "HF 2026-02〜04 公開",
+     "refs": "⟦klein9b_loras,klein9b⟧"
+    }
+   ]
+  }
+ ]
+}

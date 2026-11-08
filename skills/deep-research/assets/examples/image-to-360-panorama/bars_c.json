@@ -1,0 +1,53 @@
+{
+ "panels": [
+  {
+   "title": "CLIP-I",
+   "metric": "CLIP-I",
+   "lower_is_better": false,
+   "digits": 3,
+   "rows": [
+    {
+     "label": "CubeDiff",
+     "value": 0.828
+    },
+    {
+     "label": "GenEx",
+     "value": 0.831
+    },
+    {
+     "label": "HunyuanWorld 1.0",
+     "value": 0.831
+    },
+    {
+     "label": "HY-Pano 2.0",
+     "value": 0.844
+    }
+   ]
+  },
+  {
+   "title": "Q-Align 品質(Equi)",
+   "metric": "Q-Align 品質",
+   "lower_is_better": false,
+   "digits": 3,
+   "rows": [
+    {
+     "label": "CubeDiff",
+     "value": 3.814
+    },
+    {
+     "label": "GenEx",
+     "value": 3.868
+    },
+    {
+     "label": "HunyuanWorld 1.0",
+     "value": 4.076
+    },
+    {
+     "label": "HY-Pano 2.0",
+     "value": 4.277
+    }
+   ]
+  }
+ ],
+ "caption": "表Cの主指標(高いほど良い)。棒は0から描いており、CLIP-I の差は小さい。"
+}

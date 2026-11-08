@@ -1,0 +1,130 @@
+{
+ "id": "q-c",
+ "tag": "表C",
+ "title": "屋外を含むデータでも、PAR は学習ありの手法で DiT360 に次ぐ",
+ "meta": "ODI-SR(屋内外の ERP 1,200枚)・10条件・計測: SpheRoPE の著者⟦spherope⟧",
+ "emphasis_label": "推奨候補(PAR)",
+ "panels": [
+  {
+   "title": "FID(水平8視点)",
+   "metric": "FID",
+   "lower_is_better": true,
+   "digits": 2,
+   "rows": [
+    {
+     "label": "Text2Light",
+     "value": 81.01,
+     "verdict": "ng"
+    },
+    {
+     "label": "Diffusion360",
+     "value": 53.17,
+     "verdict": "cond"
+    },
+    {
+     "label": "StitchDiffusion",
+     "value": 43.73,
+     "verdict": "unk"
+    },
+    {
+     "label": "PanFusion",
+     "value": 40.37,
+     "verdict": "unk"
+    },
+    {
+     "label": "UniPano",
+     "value": 34.76,
+     "verdict": "na"
+    },
+    {
+     "label": "SMGD",
+     "value": 49.02,
+     "verdict": "unk"
+    },
+    {
+     "label": "DiT360",
+     "value": 23.28,
+     "verdict": "ng"
+    },
+    {
+     "label": "PAR",
+     "value": 25.8,
+     "verdict": "ok",
+     "emphasis": true
+    },
+    {
+     "label": "SpheRoPE(FLUX.1)",
+     "value": 45.22,
+     "verdict": "ng"
+    },
+    {
+     "label": "SpheRoPE(FLUX.2)",
+     "value": 25.33,
+     "verdict": "ng"
+    }
+   ]
+  },
+  {
+   "title": "FAED(パノラマ全体)",
+   "metric": "FAED",
+   "lower_is_better": true,
+   "digits": 2,
+   "rows": [
+    {
+     "label": "Text2Light",
+     "value": 77.94,
+     "verdict": "ng"
+    },
+    {
+     "label": "Diffusion360",
+     "value": 71.02,
+     "verdict": "cond"
+    },
+    {
+     "label": "StitchDiffusion",
+     "value": 63.1,
+     "verdict": "unk"
+    },
+    {
+     "label": "PanFusion",
+     "value": 39.29,
+     "verdict": "unk"
+    },
+    {
+     "label": "UniPano",
+     "value": 46.19,
+     "verdict": "na"
+    },
+    {
+     "label": "SMGD",
+     "value": 33.55,
+     "verdict": "unk"
+    },
+    {
+     "label": "DiT360",
+     "value": 43.42,
+     "verdict": "ng"
+    },
+    {
+     "label": "PAR",
+     "value": 34.79,
+     "verdict": "ok",
+     "emphasis": true
+    },
+    {
+     "label": "SpheRoPE(FLUX.1)",
+     "value": 29.94,
+     "verdict": "ng"
+    },
+    {
+     "label": "SpheRoPE(FLUX.2)",
+     "value": 25.4,
+     "verdict": "ng"
+    }
+   ]
+  }
+ ],
+ "caption": "SpheRoPE は学習不要の手法で、ベースモデルを変えた2条件を並べた。PAR と DiT360 の学習データは屋内の Matterport3D が中心である。",
+ "details_label": "表C の全指標(6指標)を表示",
+ "details_html": "<div class=\"table-wrap\"><table>\n<thead><tr><th>手法</th><th>種類</th><th class=\"n\">FAED↓</th><th class=\"n\">DS↓</th><th class=\"n\">FID↓</th><th class=\"n\">KID×10²↓</th><th class=\"n\">IS↑</th><th class=\"n\">CS↑</th></tr></thead>\n<tbody>\n<tr><td>Text2Light</td><td>全体微調整</td><td class=\"n\">77.94</td><td class=\"n\">3.82</td><td class=\"n\">81.01</td><td class=\"n\">4.55</td><td class=\"n\">6.25</td><td class=\"n\">18.60</td></tr>\n<tr><td>Diffusion360</td><td>全体微調整</td><td class=\"n\">71.02</td><td class=\"n\">0.87</td><td class=\"n\">53.17</td><td class=\"n\">2.82</td><td class=\"n\">8.92</td><td class=\"n\">18.46</td></tr>\n<tr><td>StitchDiffusion</td><td>LoRA</td><td class=\"n\">63.10</td><td class=\"n\">1.01</td><td class=\"n\">43.73</td><td class=\"n\">1.84</td><td class=\"n\">10.88</td><td class=\"n\">18.50</td></tr>\n<tr><td>PanFusion</td><td>LoRA</td><td class=\"n\">39.29</td><td class=\"n\">1.08</td><td class=\"n\">40.37</td><td class=\"n\">2.12</td><td class=\"n\">9.66</td><td class=\"n\">17.14</td></tr>\n<tr><td>UniPano</td><td>LoRA</td><td class=\"n\">46.19</td><td class=\"n\">1.11</td><td class=\"n\">34.76</td><td class=\"n\">1.78</td><td class=\"n\">9.73</td><td class=\"n\">16.81</td></tr>\n<tr><td>SMGD</td><td>全体微調整</td><td class=\"n\">33.55</td><td class=\"n\">0.79</td><td class=\"n\">49.02</td><td class=\"n\">2.01</td><td class=\"n\">5.77</td><td class=\"n\">18.52</td></tr>\n<tr><td>DiT360</td><td>LoRA</td><td class=\"n\">43.42</td><td class=\"n\">2.59</td><td class=\"n\">23.28</td><td class=\"n\">0.92</td><td class=\"n\">12.90</td><td class=\"n\">18.52</td></tr>\n<tr><td>PAR</td><td>全体微調整</td><td class=\"n\">34.79</td><td class=\"n\">0.75</td><td class=\"n\">25.80</td><td class=\"n\">0.85</td><td class=\"n\">10.47</td><td class=\"n\">18.51</td></tr>\n<tr><td>SpheRoPE(FLUX.1)</td><td>学習不要</td><td class=\"n\">29.94</td><td class=\"n\">0.89</td><td class=\"n\">45.22</td><td class=\"n\">2.63</td><td class=\"n\">10.32</td><td class=\"n\">18.52</td></tr>\n<tr><td>SpheRoPE(FLUX.2)</td><td>学習不要</td><td class=\"n\">25.40</td><td class=\"n\">0.94</td><td class=\"n\">25.33</td><td class=\"n\">0.90</td><td class=\"n\">12.75</td><td class=\"n\">18.43</td></tr>\n</tbody></table></div>\n<p class=\"note\">出典: SpheRoPE Table 1(著者報告。DS は継ぎ目の不連続度)⟦spherope⟧。</p>"
+}

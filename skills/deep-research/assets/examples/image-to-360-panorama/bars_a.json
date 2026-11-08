@@ -1,0 +1,77 @@
+{
+ "panels": [
+  {
+   "title": "FID — Laval Indoor",
+   "metric": "FID",
+   "lower_is_better": true,
+   "digits": 1,
+   "rows": [
+    {
+     "label": "OmniDreamer",
+     "value": 71.0
+    },
+    {
+     "label": "PanoDiffusion",
+     "value": 58.6
+    },
+    {
+     "label": "Diffusion360",
+     "value": 33.1
+    },
+    {
+     "label": "MVDiffusion",
+     "value": 25.7
+    },
+    {
+     "label": "CubeDiff",
+     "value": 9.5
+    },
+    {
+     "label": "OmniX",
+     "value": 7.4
+    },
+    {
+     "label": "360Anything",
+     "value": 8.0
+    }
+   ]
+  },
+  {
+   "title": "FID — SUN360",
+   "metric": "FID",
+   "lower_is_better": true,
+   "digits": 1,
+   "rows": [
+    {
+     "label": "OmniDreamer",
+     "value": 92.3
+    },
+    {
+     "label": "PanoDiffusion",
+     "value": 52.9
+    },
+    {
+     "label": "Diffusion360",
+     "value": 45.4
+    },
+    {
+     "label": "MVDiffusion",
+     "value": 50.9
+    },
+    {
+     "label": "CubeDiff",
+     "value": 25.5
+    },
+    {
+     "label": "OmniX",
+     "value": 39.4
+    },
+    {
+     "label": "360Anything",
+     "value": 22.4
+    }
+   ]
+  }
+ ],
+ "caption": "表Aの主指標。CubeDiff は「画像+テキスト」設定の値。最良値の棒を強調色にした。全指標は下の表に残した。"
+}
