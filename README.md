@@ -8,6 +8,7 @@
 | project-review | base との差分をリポジトリ規約とバグの両面からレビューする |
 | copilot-review-loop | Copilot のレビュー指摘への対応ループを回す |
 | stack-sync | 積み重なった PR スタックを上流から merge で同期する |
+| thread-triage | 並列セッションの状況を一覧して仕分け、空いたセッションへの割り当て案を作り、承認された分だけ送る。レート制限で止まったセッションは解除後に自動で再開する |
 | paper-researcher | 論文を NotebookLM で解析し Notion DB に登録する |
 
 ## 使い方
